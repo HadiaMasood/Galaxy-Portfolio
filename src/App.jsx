@@ -148,6 +148,14 @@ export default function App() {
   const [filter, setFilter] = useState('ALL');
   const [activeProjectId, setActiveProjectId] = useState(null);
 
+  // Mobile detection — skills panel hides on ALL filter for small screens
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 600);
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 600);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   // ── Global media state — lives OUTSIDE Canvas so file inputs work reliably ──
   // Map of projectId → { url, type }
   const [mediaMap, setMediaMap] = useState({});
@@ -259,8 +267,8 @@ export default function App() {
 
       <FilterBar filter={filter} setFilter={setFilter} />
 
-      {/* Skills panel — fixed overlay, always readable, shows for ALL and SKILLS */}
-      <SkillsPanel visible={filter === 'ALL' || filter === 'SKILLS'} />
+      {/* Skills panel — on desktop: ALL+SKILLS | on mobile: SKILLS only (filter btn always visible) */}
+      <SkillsPanel visible={isMobile ? filter === 'SKILLS' : (filter === 'ALL' || filter === 'SKILLS')} />
     </div>
   );
 }
