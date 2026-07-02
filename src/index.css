@@ -665,3 +665,231 @@ html, body, #root {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ─── RESPONSIVE — TABLET (≤768px) ──────────────────────────── */
+@media (max-width: 768px) {
+  .top-hud {
+    top: 16px;
+    width: 100%;
+    padding: 0 12px;
+  }
+  .hud-name {
+    font-size: 1.35rem;
+  }
+  .hud-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+  .hud-meta {
+    font-size: 0.7rem;
+    gap: 5px;
+  }
+
+  .hint-label {
+    bottom: 72px;
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+    white-space: normal;
+    text-align: center;
+    padding: 0 16px;
+    line-height: 1.5;
+  }
+
+  .filter-bar {
+    bottom: 16px;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+  .filter-btn {
+    font-size: 0.68rem;
+    padding: 5px 13px;
+  }
+
+  /* About modal */
+  .about-modal-content {
+    width: 92vw;
+    max-width: 420px;
+  }
+  .about-modal-inner {
+    padding: 24px 20px;
+  }
+  .about-name {
+    font-size: 1.5rem;
+  }
+  .about-bio {
+    font-size: 0.82rem;
+  }
+  .about-avatar-container {
+    width: 78px;
+    height: 78px;
+  }
+  .about-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+  }
+
+  /* Info card width fix */
+  .info-card {
+    width: 280px;
+    padding: 18px 18px 14px;
+  }
+}
+
+/* ─── RESPONSIVE — MOBILE (≤480px) ──────────────────────────── */
+@media (max-width: 480px) {
+  .top-hud {
+    top: 12px;
+  }
+  .hud-name {
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+  }
+  .hud-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+  }
+  .hud-meta {
+    font-size: 0.62rem;
+    gap: 4px;
+    margin-top: 3px;
+  }
+
+  .hint-label {
+    bottom: 68px;
+    font-size: 0.6rem;
+    padding: 0 12px;
+  }
+
+  .filter-bar {
+    bottom: 12px;
+    gap: 5px;
+    padding: 4px 6px;
+  }
+  .filter-btn {
+    font-size: 0.62rem;
+    padding: 5px 10px;
+    letter-spacing: 0.08em;
+  }
+
+  /* About modal */
+  .about-modal-content {
+    width: 95vw;
+  }
+  .about-modal-inner {
+    padding: 20px 16px;
+  }
+  .about-name {
+    font-size: 1.25rem;
+  }
+  .about-subtitle {
+    font-size: 0.65rem;
+    margin-bottom: 16px;
+  }
+  .about-bio {
+    font-size: 0.78rem;
+    margin-bottom: 16px;
+  }
+  .about-avatar-container {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 14px;
+  }
+  .about-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.3rem;
+  }
+  .about-info-grid {
+    padding: 12px;
+    margin-bottom: 18px;
+    gap: 9px;
+  }
+  .about-info-item {
+    font-size: 0.75rem;
+  }
+  .about-btn-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .about-btn-github {
+    justify-content: center;
+    padding: 10px 16px;
+  }
+  .about-close-btn {
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+
+  /* Info card */
+  .info-card {
+    width: 260px;
+    padding: 16px 14px 12px;
+  }
+  .info-card-title {
+    font-size: 1.05rem;
+  }
+
+  /* Mini tooltip */
+  .mini-tooltip {
+    width: 175px;
+    padding: 12px 14px 10px;
+  }
+}
+
+/* ─── RESPONSIVE — SMALL MOBILE (≤360px) ────────────────────── */
+@media (max-width: 360px) {
+  .hud-name {
+    font-size: 0.95rem;
+  }
+  .hud-title {
+    font-size: 0.55rem;
+  }
+  .filter-btn {
+    font-size: 0.58rem;
+    padding: 4px 8px;
+  }
+  .about-modal-content {
+    width: 98vw;
+  }
+  .about-name {
+    font-size: 1.1rem;
+  }
+}
+
+/* ─── TOUCH DEVICE — hide mouse hint, show touch hint ───────── */
+@media (hover: none) and (pointer: coarse) {
+  .hint-label-mouse { display: none; }
+  .hint-label-touch { display: inline; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .hint-label-mouse { display: inline; }
+  .hint-label-touch { display: none; }
+}
+
+/* ─── SKILLS PANEL — responsive (mobile scrollable row) ─────── */
+@media (max-width: 600px) {
+  .skills-panel-wrap {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    bottom: 120px !important;
+    max-width: 100vw !important;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .skills-panel-wrap::-webkit-scrollbar { display: none; }
+  .skills-panel-card {
+    min-width: 140px !important;
+    flex-shrink: 0;
+    padding: 10px 12px !important;
+  }
+}
+

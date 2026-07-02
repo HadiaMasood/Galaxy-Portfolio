@@ -145,7 +145,7 @@ function InfoCard({ project, onClose, mediaUrl, mediaType, onAddMedia, onRemoveM
   return (
     <Html center distanceFactor={80} prepend style={{ pointerEvents: 'auto', zIndex: 1000 }}>
       <div style={{
-        width: 320,
+        width: 'min(320px, 88vw)',
         background: 'rgba(6,4,18,0.94)',
         backdropFilter: 'blur(22px)',
         border: `1px solid ${glowColor}55`,

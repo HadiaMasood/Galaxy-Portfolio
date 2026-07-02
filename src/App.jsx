@@ -1,4 +1,4 @@
-import { useState, Suspense, useRef, useCallback } from 'react';
+import { useState, Suspense, useRef, useCallback, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { EffectComposer, Bloom } from '@react-three/postprocessing';
@@ -68,7 +68,8 @@ function TopHud({ onAboutClick, activeProjectId }) {
 function HintLabel() {
   return (
     <div className="hint-label">
-      🖱 Drag to rotate · Scroll to zoom · Click planet to explore
+      <span className="hint-label-mouse">🖱 Drag to rotate · Scroll to zoom · Click planet to explore</span>
+      <span className="hint-label-touch">👆 Drag to rotate · Pinch to zoom · Tap planet to explore</span>
     </div>
   );
 }
@@ -76,22 +77,24 @@ function HintLabel() {
 function SkillsPanel({ visible }) {
   if (!visible) return null;
   return (
-    <div style={{
-      position: 'fixed',
-      bottom: 70,
-      left: '50%',
-      transform: 'translateX(-50%)',
-      zIndex: 50,
-      display: 'flex',
-      gap: 14,
-      flexWrap: 'wrap',
-      justifyContent: 'center',
-      maxWidth: '96vw',
-      pointerEvents: 'none',
-      animation: 'cardIn 0.5s cubic-bezier(0.16,1,0.3,1) both',
-    }}>
+    <div
+      className="skills-panel-wrap"
+      style={{
+        position: 'fixed',
+        bottom: 70,
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: 50,
+        display: 'flex',
+        gap: 14,
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        maxWidth: '96vw',
+        pointerEvents: 'none',
+        animation: 'cardIn 0.5s cubic-bezier(0.16,1,0.3,1) both',
+      }}>
       {skillGalaxies.map(galaxy => (
-        <div key={galaxy.id} style={{
+        <div key={galaxy.id} className="skills-panel-card" style={{
           background: 'rgba(4,2,14,0.82)',
           backdropFilter: 'blur(18px)',
           border: `1px solid ${galaxy.colorA}55`,
@@ -201,7 +204,16 @@ export default function App() {
 
       <Canvas
         id="universe-canvas"
-        camera={{ position: [0, 80, 180], fov: 60, near: 0.1, far: 3000 }}
+        camera={{
+          position: typeof window !== 'undefined' && window.innerWidth <= 480
+            ? [0, 100, 260]
+            : typeof window !== 'undefined' && window.innerWidth <= 768
+            ? [0, 90, 210]
+            : [0, 80, 180],
+          fov: typeof window !== 'undefined' && window.innerWidth <= 480 ? 65 : 60,
+          near: 0.1,
+          far: 3000,
+        }}
         gl={{ antialias: false, toneMapping: 3, toneMappingExposure: 1.2 }}
         style={{ background: '#020008' }}
       >
@@ -227,6 +239,10 @@ export default function App() {
             zoomSpeed={0.8}
             enableDamping
             dampingFactor={0.05}
+            touches={{
+              ONE: 1,   // ONE finger → rotate (THREE.TOUCH.ROTATE = 1)
+              TWO: 2,   // TWO fingers → dolly+pan (THREE.TOUCH.DOLLY_PAN = 2)
+            }}
           />
           
           {/* Post-Processing — only bloom BRIGHT objects like sun/halos, NOT dim galaxy particles */}
