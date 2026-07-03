@@ -69,7 +69,7 @@ html, body, #root {
 /* ─── HINT LABEL ─────────────────────────────────────────────── */
 .hint-label {
   position: absolute;
-  bottom: 80px;
+  bottom: 40px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -78,47 +78,6 @@ html, body, #root {
   letter-spacing: 0.1em;
   pointer-events: none;
   white-space: nowrap;
-}
-
-/* ─── FILTER BAR ─────────────────────────────────────────────── */
-.filter-bar {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
-  display: flex;
-  gap: 10px;
-  background: rgba(255,255,255,0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 50px;
-  padding: 6px 10px;
-}
-.filter-btn {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 40px;
-  color: rgba(255,255,255,0.55);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  padding: 6px 18px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-.filter-btn:hover {
-  border-color: rgba(192,132,252,0.6);
-  color: #C084FC;
-  background: rgba(192,132,252,0.08);
-}
-.filter-btn.active {
-  background: linear-gradient(135deg, rgba(192,132,252,0.25), rgba(0,212,170,0.15));
-  border-color: #C084FC;
-  color: #fff;
-  box-shadow: 0 0 18px rgba(192,132,252,0.3);
 }
 
 /* ─── INFO CARD (glassmorphism) ──────────────────────────────── */
