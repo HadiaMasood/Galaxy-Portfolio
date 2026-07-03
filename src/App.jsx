@@ -74,7 +74,7 @@ function SkillsModal({ onClose }) {
         background: 'rgba(4,2,14,0.75)',
         backdropFilter: 'blur(18px)',
         WebkitBackdropFilter: 'blur(18px)',
-        zIndex: 500,
+        zIndex: 99999999,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
